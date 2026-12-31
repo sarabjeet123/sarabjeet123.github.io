@@ -153,7 +153,7 @@ h1 i{font-style:normal;display:inline-block;animation:up 1s var(--out) backwards
 @media(max-height:540px) and (orientation:landscape){.hero{min-height:100svh}.desk{width:100%}.next{margin-top:14px}h1{font-size:44px}.hey{margin-bottom:16px;font-size:22px}.role{margin-top:6px;font-size:16px}.facts{margin-top:10px;gap:2px;font-size:14px}.hero .stagein{padding-bottom:12px}}
 </style>
 <nav id="nav" aria-label="Main"><i class="drop" id="drop" aria-hidden="true"></i><a href="#top" aria-label="Home"><span aria-hidden="true"><i style="--n:0">H</i><i style="--n:1">o</i><i style="--n:2">m</i><i style="--n:3">e</i></span></a><a href="#work" aria-label="Work"><span aria-hidden="true"><i style="--n:0">W</i><i style="--n:1">o</i><i style="--n:2">r</i><i style="--n:3">k</i></span></a><a href="#about" aria-label="About"><span aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">b</i><i style="--n:2">o</i><i style="--n:3">u</i><i style="--n:4">t</i></span></a><a href="#skills" aria-label="Skills"><span aria-hidden="true"><i style="--n:0">S</i><i style="--n:1">k</i><i style="--n:2">i</i><i style="--n:3">l</i><i style="--n:4">l</i><i style="--n:5">s</i></span></a><a href="#contact" aria-label="Contact"><span aria-hidden="true"><i style="--n:0">C</i><i style="--n:1">o</i><i style="--n:2">n</i><i style="--n:3">t</i><i style="--n:4">a</i><i style="--n:5">c</i><i style="--n:6">t</i></span></a><i class="prog" aria-hidden="true"></i></nav>
-<button class="mus" id="mus" aria-pressed="false" aria-label="Play soft music"><span aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></span><b id="must">Play music</b></button><audio id="aud" src="audio/soft.mp3" loop preload="none"></audio>
+
 <header class="hero" id="top">
  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="petals" id="petals" aria-hidden="true"></div>
  <div class="stagein in">
@@ -207,16 +207,18 @@ h1 i{font-style:normal;display:inline-block;animation:up 1s var(--out) backwards
 .steps button{width:48px;height:48px;border:2px solid var(--deep);border-radius:50%;background:none;color:inherit;font:700 20px/1 Geist,sans-serif;cursor:pointer}
 .steps button{overflow:hidden;transition:background .3s,color .3s,scale .2s}.steps button:active{scale:.88}.steps button:hover{background:var(--deep);color:#fff;animation:nudge .45s}@keyframes nudge{50%{line-height:0}}.steps span{margin-left:6px}
 @media(max-width:700px){
- .pin{--lo:max(31%,236px)}
+ .pin{--ft:84px;--lo:calc(var(--ih,190px) + var(--ft) + 4px)}
  .work h2{left:18px;top:22px;width:auto}
- .wheel{--cw:80vw;--r:calc(var(--cw)*.75);bottom:var(--lo)}.wheel a{left:8vw;border-width:4px;border-radius:14px}
- .info{left:18px;right:18px;width:auto;top:auto;bottom:84px;translate:none;align-items:end}
+ .wheel{--cw:min(80vw,calc((max(100svh,540px) - var(--lo) - 160px)/.66));--r:calc(var(--cw)*.75);top:128px;bottom:calc(var(--lo) + 14px)}.wheel a{left:8vw;border-width:4px;border-radius:14px}
+ .info{left:18px;right:18px;width:auto;top:auto;bottom:var(--ft);translate:none;align-items:end}
  .pin::after{content:"";position:absolute;inset:auto 0 0;z-index:12;height:calc(var(--lo) + 14px);background:var(--tint,#e9e2ff);transition:background .6s}
  .pin::before{content:"";position:absolute;inset:0 0 auto;z-index:12;height:74px;background:var(--tint,#e9e2ff);transition:background .6s}
- .info,.steps{z-index:20}.info h3{font-size:27px}.info p{margin:6px 0 12px;font-size:16px}
+ .info,.steps{z-index:20}.info h3{font-size:clamp(21px,6.6vw,27px)}.info p{margin:6px 0 12px;font-size:16px}
  .steps{left:18px;right:auto;width:auto;bottom:18px}
 }
-@media(min-width:701px) and (max-height:540px){.pin{min-height:0}.work h2{font-size:28px;top:18px}.info h3{font-size:24px}.info p{margin:6px 0 12px;font-size:15px}.steps{bottom:14px}}
+@media(max-width:700px) and (max-height:700px){.pin{--ft:18px}.steps{left:auto;right:18px}.info p{font-size:15px;line-height:1.4}}
+@media(max-width:400px) and (max-height:700px){.steps span{display:none}.info .btn{padding-inline:18px}}@media(max-width:345px) and (max-height:700px){.steps{gap:6px}.steps button{width:42px;height:42px}.info .btn{padding-inline:14px;font-size:15px}}
+@media(min-width:701px) and (max-height:540px){.pin{min-height:0}.work h2{font-size:28px;top:18px}.info{top:108px;translate:none}.info h3{font-size:21px}.info p{margin:4px 0 10px;font-size:14px;line-height:1.35}.steps{bottom:14px}}
 </style>
 <section class="work" id="work"><div class="pin">
  <h2>My portfolio</h2>
@@ -521,12 +523,6 @@ dialog button{position:absolute;right:8px;top:8px;width:46px;height:46px;border:
 .prog{position:absolute;left:24px;right:24px;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffb08f,#ee6c98,#b98bf0);transform:scaleX(var(--p,0));transform-origin:0 50%}
 .pt1{position:fixed;z-index:61;left:0;top:0;width:13px;height:16px;border-radius:80% 10% 70% 20%;pointer-events:none}
 .desk{width:min(100%,740px,calc((100svh - 350px)*1.4))}@media(max-height:760px) and (min-width:901px){.desk{margin-top:76px}}
-/* soft music: starts with the first tap, always one tap away from silence */
-.mus{position:fixed;z-index:59;right:clamp(12px,2vw,26px);bottom:clamp(12px,2vw,24px);display:flex;align-items:center;gap:10px;height:48px;min-width:48px;padding:0 17px;border:0;border-radius:99px;background:#ffffffd9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--deep);font:600 15px Geist,sans-serif;cursor:pointer;box-shadow:0 0 0 1px #fff,0 12px 28px #b0567a40;transition:background .3s,color .3s,padding .3s}
-.mus span{display:flex;align-items:center;gap:3px;height:20px}.mus span i{width:3.5px;height:5px;border-radius:4px;background:#c4386f;transition:height .3s}
-.mus.on span i{animation:eqz .9s calc(var(--n)*-.23s) ease-in-out infinite alternate}@keyframes eqz{from{height:5px}to{height:20px}}
-.mus:hover{background:var(--rose);color:#fff}.mus:hover i{background:#fff}
-@media(max-width:700px){.mus{padding:0;width:48px;justify-content:center}.mus b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* banner: moving blush, lilac and peach light */
 .hero{--v:#c4386f;background:linear-gradient(120deg,#fff4ef,#ffeaf1 50%,#f3e8ff);color:var(--deep);padding-top:84px}
 .hero::before{display:none}.hero::after{background:radial-gradient(closest-side,#ffffffb3,transparent)}
@@ -682,7 +678,7 @@ h1{color:#c4386f}h1 i{color:color-mix(in oklab,#dd5c8c,#8f52c0 calc(var(--n)*8%)
 @media(max-width:900px) and (orientation:portrait),(max-width:600px){.desk{width:min(94%,680px)}}
 @media(max-width:700px){.skills,.end{padding-top:96px}.work h2{top:78px}.pin::before{height:128px}.hero{padding-top:78px}#nav{top:10px}#nav a{padding:0 clamp(9px,3.1vw,20px)}}
 @media(max-width:350px){#nav a{font-size:13px;padding:0 8px}}
-@media(max-height:540px) and (orientation:landscape){.desk{width:min(100%,96svh);margin-top:54px}.about .in{padding-top:70px}.me3{--s:min(46vw,104svh)}.hero{padding-top:58px}#nav{top:4px;scale:.85}.work h2{top:58px}}
+@media(max-height:540px) and (orientation:landscape){.desk{width:min(100%,96svh);margin-top:54px}.about .in{padding-top:70px}.me3{--s:min(46vw,104svh)}.hero{padding-top:58px}#nav{top:4px;scale:.85}.work h2{top:66px}}
 </style>
 
 <script>
@@ -690,7 +686,7 @@ h1{color:#c4386f}h1 i{color:color-mix(in oklab,#dd5c8c,#8f52c0 calc(var(--n)*8%)
 const $=s=>document.querySelector(s),B='https://www.behance.net/gallery/',U=p=>p.u.startsWith('http')?p.u:B+p.u;
 // To add a project: put its cover in img/, add a line here, then add its key to F (Selected work).
 const P={
- chweb:{t:'Chandok Associates website',u:'https://chandokassociates.in/',i:'chandok-web',d:'Live website for a real-estate firm in Janakpuri. The first screen builds a bare plot into a finished home as you scroll.',p:'50% 0',b:'Visit the website'},
+ chweb:{t:'Chandok Associates website',u:'https://chandokassociates.in/',i:'chandok-web',d:'Live website for a real-estate firm in Janakpuri. A bare plot turns into a finished home as you scroll.',p:'50% 0',b:'Visit the website'},
  launch:{t:'Chandok website launch',u:'260415287/Chandok-Associates-Website-Launch-Video',i:'launch',d:'Curtain-raiser film that announces the new Chandok Associates website on desktop and mobile.'},
  ugc:{t:'Chandok UGC video',u:'260604787/ChandokAssociatesUGCVideo',i:'ugc',d:'Short vertical video that turns the hassle of house hunting into one phone call.'},
  mysite:{t:'My portfolio website',u:'260396351/My-Portfolio-Website-Visual-Designer',i:'my-site'},
@@ -713,6 +709,7 @@ const F=['chweb','launch','ugc','fts','ftsli','bank','gurdwara','summer','story'
 W.style.setProperty('--count',N-1);
 $('#wheel').innerHTML=F.map((k,j)=>`<li><a href="${U(P[k])}" data-j="${j}"><img loading="lazy" decoding="async" src="img/${P[k].i}.webp" alt="${P[k].t} project cover" style="--p:${P[k].p||'50% 50%'}"></a></li>`).join('');
 $('#info').innerHTML=F.map(k=>`<article><h3>${P[k].t}</h3><p>${P[k].d}</p><a class="btn" href="${U(P[k])}">${P[k].b||'Open on Behance'}</a></article>`).join('');
+new ResizeObserver(()=>W.style.setProperty('--ih',$('#info').offsetHeight+'px')).observe($('#info'));
 const K=[...document.querySelectorAll('#wheel a')],I=[...document.querySelectorAll('#info article')];
 let pos=null,cur=-1,run=0;
 const range=()=>W.offsetHeight-innerHeight-parseFloat(getComputedStyle(W).paddingBottom),target=()=>Math.min(1,Math.max(0,(scrollY-W.offsetTop)/range()))*(N-1);
@@ -953,17 +950,6 @@ document.querySelectorAll('.btn').forEach(b=>{const t=b.textContent;b.setAttribu
  if(fine&&!still)cs.forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ay',((e.clientX-r.left)/r.width*16-8).toFixed(1)+'deg');c.style.setProperty('--ax',(7-(e.clientY-r.top)/r.height*14).toFixed(1)+'deg')}))}
 
 
-// soft music: browsers only allow sound after a tap, so it fades in with the first one; it steps aside for films and hidden tabs
-{const a=$('#aud'),b=$('#mus'),V=.22;let want=true,id=0,hush=false;try{want=localStorage.getItem('music')!=='off'}catch{}
- const show=on=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Stop music':'Play soft music');$('#must').textContent=on?'Music on':'Play music'},
- fade=(to,end)=>{clearInterval(id);id=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<.012){a.volume=to;clearInterval(id);end?.()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.011))},50)},
- start=()=>{if(a.paused)a.volume=0;a.play().then(()=>{show(true);fade(V)},()=>show(false))},stop=()=>{show(false);fade(0,()=>a.pause())};
- b.onclick=e=>{e.stopPropagation();want=!b.classList.contains('on');hush=false;try{localStorage.setItem('music',want?'on':'off')}catch{}want?start():stop()};
- const first=e=>{if(b.contains(e.target))return done();if(!want||e.target.closest?.('.tile'))return;done();start()},done=()=>['click','keydown'].forEach(t=>removeEventListener(t,first,true));
- ['click','keydown'].forEach(t=>addEventListener(t,first,true));
- document.addEventListener('play',e=>{if(e.target!==a&&!a.paused&&b.classList.contains('on')){hush=true;fade(0,()=>a.pause())}},true);
- const back=e=>{if(e.target!==a&&hush&&want){hush=false;start()}};document.addEventListener('pause',back,true);document.addEventListener('ended',back,true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!a.paused){a.pause();a.dataset.h=1}}else if(a.dataset.h){delete a.dataset.h;if(want&&!hush)start()}})}
 
 // pointer: the light follows it, the canvas tilts a little, nearby letters grow bolder
 if(fine&&!still){let q=0,x,y;const L=[...h.querySelectorAll('i')];
