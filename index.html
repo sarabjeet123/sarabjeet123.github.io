@@ -690,6 +690,10 @@ h1{color:#c4386f}h1 i{color:color-mix(in oklab,#dd5c8c,#8f52c0 calc(var(--n)*8%)
 const $=s=>document.querySelector(s),B='https://www.behance.net/gallery/',U=p=>p.u.startsWith('http')?p.u:B+p.u;
 // To add a project: put its cover in img/, add a line here, then add its key to F (Selected work).
 const P={
+ chweb:{t:'Chandok Associates website',u:'https://chandokassociates.in/',i:'chandok-web',d:'Live website for a real-estate firm in Janakpuri. The first screen builds a bare plot into a finished home as you scroll.',p:'50% 0',b:'Visit the website'},
+ launch:{t:'Chandok website launch',u:'260415287/Chandok-Associates-Website-Launch-Video',i:'launch',d:'Curtain-raiser film that announces the new Chandok Associates website on desktop and mobile.'},
+ ugc:{t:'Chandok UGC video',u:'260604787/ChandokAssociatesUGCVideo',i:'ugc',d:'Short vertical video that turns the hassle of house hunting into one phone call.'},
+ mysite:{t:'My portfolio website',u:'260396351/My-Portfolio-Website-Visual-Designer',i:'my-site'},
  fts:{t:'Future Tech Skills',u:'https://www.futuretechskills.in/',i:'fts',d:'Live website for a tech training institute in Noida, with courses, batch schedules and enrolment.',p:'0 50%',b:'Visit the website'},
  ftsli:{t:'Future Tech Skills on LinkedIn',u:'https://www.linkedin.com/company/future-tech-skills/',i:'ftsli',d:'The institute’s LinkedIn page and its social posts, from SQL explainers to course creatives.',b:'See it on LinkedIn'},
  bank:{t:'Bank lending homepage',u:'178394901/figma-use-website-design',i:'bank',d:'Website design for a business-loan platform, made in Figma.',p:'0 50%'},
@@ -705,7 +709,7 @@ const P={
 };
 
 // work wheel
-const F=['fts','ftsli','bank','gurdwara','summer','story','ghee','bell','meizu'],tint=['#f1e7ff','#ffe6dc','#ffe9f0','#fff0d6','#ffdde8','#fbeadf','#efe9fb','#f8e6ee','#ffe1d6'],N=F.length,W=$('#work');
+const F=['chweb','launch','ugc','fts','ftsli','bank','gurdwara','summer','story','ghee','bell','meizu'],tint=['#e4ecfa','#ffe3e3','#e3f1ff','#f1e7ff','#ffe6dc','#ffe9f0','#fff0d6','#ffdde8','#fbeadf','#efe9fb','#f8e6ee','#ffe1d6'],N=F.length,W=$('#work');
 W.style.setProperty('--count',N-1);
 $('#wheel').innerHTML=F.map((k,j)=>`<li><a href="${U(P[k])}" data-j="${j}"><img loading="lazy" decoding="async" src="img/${P[k].i}.webp" alt="${P[k].t} project cover" style="--p:${P[k].p||'50% 50%'}"></a></li>`).join('');
 $('#info').innerHTML=F.map(k=>`<article><h3>${P[k].t}</h3><p>${P[k].d}</p><a class="btn" href="${U(P[k])}">${P[k].b||'Open on Behance'}</a></article>`).join('');
@@ -785,12 +789,14 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedi
 
 // portfolio blocks. To add one: [group, title, note, picture, {v: video file | y: YouTube id | u: link}]
 {const G={v:'UGC and animation videos',b:'Banners and posts',w:'Websites'},X=[
+ ['w','Chandok Associates website','Live website','chandok-web',{u:P.chweb.u},1100,764],
  ['v','Chandok Associates: brand story','2D animation, 54 seconds','v-story',{v:'chandok-story'},540,960],
  ['b','ETL Automation with Python','Future Tech Skills, May 2026','b-etl',,720,761],
  ['b','Data Analytics with Python','Future Tech Skills, May 2026','b-python',,720,842],
  ['v','Chandok Associates: promo film','Real-estate promo, 73 seconds','v-promo',{v:'chandok-promo'},540,960],
  ['v','Girl in the gurdwara','Illustrated animation film','gurdwara',{y:'n7zdBjJLoY4'},860,672],
  ['b','Future Oriented with AI','Future Tech Skills, May 2026','b-ai',,720,1060],
+ ['v','Chandok Associates: website launch','Launch film, 24 seconds','v-launch',{v:'chandok-launch'},540,960],
  ['w','Future Tech Skills','Live website','fts',{u:P.fts.u},860,499],
  ['b','Package for Experienced ETL Testers','Future Tech Skills, May 2026','b-testers',,720,867],
  ['b','The Summer Shop','Fashion sale banner','summer',,860,671],
@@ -798,9 +804,11 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedi
  ['b','Learn Power BI','Future Tech Skills, May 2026','b-powerbi',,720,842],
  ['w','Bank lending homepage','Website design','bank',{u:U(P.bank)},860,394],
  ['b','Advanced Excel Training','Future Tech Skills, May 2026','b-excel',,720,884],
+ ['v','Chandok Associates: UGC video','UGC-style video, 17 seconds','v-ugc',{v:'chandok-ugc'},540,960],
  ['b','Vrindaranyam Ghrit','Rakhi campaign','ghee',,860,671],
  ['b','Package for Experienced Testers','Future Tech Skills, May 2026','b-package',,720,933],
  ['b','Roadmap to Success','Future Tech Skills, March 2026','b-roadmap',,720,684],
+ ['w','My portfolio website','Designed and built by me','my-site',{u:U(P.mysite)},1100,726],
  ['w','Silver Bell','Live website','silverbell',{u:U(P.bell)},860,671],
  ['b','Power BI, Excel or SQL','Future Tech Skills, March 2026','b-compare',,720,720],
  ['b','Merry with Meizu','Christmas campaign','meizu',,860,669],
